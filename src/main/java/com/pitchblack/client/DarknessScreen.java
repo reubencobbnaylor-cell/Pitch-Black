@@ -23,7 +23,7 @@ public class DarknessScreen extends Screen {
     @Override
     protected void init() {
         int cx = this.width / 2;
-        int y = Math.max(34, this.height / 2 - 100);
+        int y = Math.max(34, this.height / 2 - 112);
         int step = 24;
 
         this.addRenderableWidget(new ConfigSlider(cx - 100, y, 200, 20, 0, 100, 1,
@@ -35,6 +35,11 @@ public class DarknessScreen extends Screen {
                 DarknessConfig.NIGHT_SKY.get() * 100.0D,
                 v -> DarknessConfig.NIGHT_SKY.set(v / 100.0D),
                 v -> Component.literal("Night moonlight: " + (int) v + "%")));
+        y += step;
+        this.addRenderableWidget(new ConfigSlider(cx - 100, y, 200, 20, 0, 100, 1,
+                DarknessConfig.SKY_BLACK.get() * 100.0D,
+                v -> DarknessConfig.SKY_BLACK.set(v / 100.0D),
+                v -> Component.literal("Night sky blackout: " + (int) v + "%")));
         y += step;
         this.addRenderableWidget(new ConfigSlider(cx - 100, y, 200, 20, 16, 512, 8,
                 DarknessConfig.DAY_FOG.get(),

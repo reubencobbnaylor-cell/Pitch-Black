@@ -25,6 +25,7 @@ public class ClientEvents {
     public static void onRenderStage(RenderLevelStageEvent e) {
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
             LightmapDarkener.apply(Minecraft.getInstance());
+            SkyBlackout.draw(e);
         }
     }
 
